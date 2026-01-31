@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Product Dashboard</h1>
+        
+        <!-- Search and Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <label for="searchInput">Tìm kiếm theo tên:</label>
+                <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm..." oninput="handleSearch()">
+            </div>
+            
+            <div class="page-size">
+                <label for="pageSize">Hiển thị:</label>
+                <select id="pageSize" onchange="handlePageSizeChange()">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                </select>
+                <span>sản phẩm/trang</span>
+            </div>
+        </div>
+
+        <!-- Sort Buttons -->
+        <div class="sort-buttons">
+            <span>Sắp xếp:</span>
+            <button onclick="sortByName('asc')">Tên A-Z ↑</button>
+            <button onclick="sortByName('desc')">Tên Z-A ↓</button>
+            <button onclick="sortByPrice('asc')">Giá tăng ↑</button>
+            <button onclick="sortByPrice('desc')">Giá giảm ↓</button>
+            <button onclick="resetSort()">Đặt lại</button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading">Đang tải dữ liệu...</div>
+
+        <!-- Product Table -->
+        <table id="productTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hình ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Danh mục</th>
+                    <th class="description-header">Mô tả (hover để xem)</th>
+                </tr>
+            </thead>
+            <tbody id="productTableBody">
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+        </div>
+
+        <!-- Info -->
+        <div class="info" id="info"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
